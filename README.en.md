@@ -2598,5 +2598,6 @@ Thanks friends for theirs selfless sharing and supplement. Names listed in no pa
 * [那些做Android开发必须知道的ADB命令](http://yifeiyuan.me/2016/06/30/ADB%E5%91%BD%E4%BB%A4%E6%95%B4%E7%90%86/)
 * [adb shell top](http://blog.csdn.net/kittyboy0001/article/details/38562515)
 * [像高手一样使用ADB命令行（2）](http://cabins.github.io/2016/03/25/UseAdbLikeAPro-2/)
+* [cadb](https://github.com/weenas/cadb) - ADB protocol client library in C11 with Kotlin, Swift and Python bindings.
 
 [1]: #ip-address
