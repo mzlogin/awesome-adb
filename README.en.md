@@ -25,6 +25,7 @@ Other languages: [:cn: Chinese](./README.md)
     * [Wireless connection (Android11+)](#wireless-connection-android11)
     * [Wireless connection (need to use the USB cable)](#wireless-connection-need-to-use-the-usb-cable)
     * [Wireless connection (without using the USB cable)](#wireless-connection-without-using-the-usb-cable)
+	* [mDNS service discovery](#mdns-service-discovery)
 * [Application Management](#application-management)
     * [Check the list of](#check-the-list-of)
         * [All applications](#all-applications)
@@ -440,6 +441,38 @@ Since we want to achieve a wireless connection, it can all step down are wireles
    stop adbd
    start adbd
    ```
+
+### mDNS service discovery
+
+Wireless debugging on Android 11 and later relies on mDNS (Multicast DNS) to discover devices on the local network. When pairing or connecting fails, use the following commands to check whether mDNS discovery is available and which services have been discovered.
+
+Check whether mDNS discovery is available:
+
+```bash
+adb mdns check
+```
+
+Example output:
+
+```text
+mdns daemon version [Openscreen discovery 0.0.0]
+```
+
+List discovered mDNS services:
+
+```bash
+adb mdns services
+```
+
+Example output:
+
+```text
+List of discovered mdns services
+adb-xxxxxxxx-xxxxxx	_adb-tls-connect._tcp	192.168.1.10:37123
+adb-xxxxxxxx-xxxxxx	_adb-tls-pairing._tcp	192.168.1.10:41235
+```
+
+Here `_adb-tls-pairing._tcp` is the pairing service and `_adb-tls-connect._tcp` is the connection service. If the list is empty, make sure the computer and the device are on the same local network, wireless debugging is enabled on the device, and the network does not block mDNS multicast traffic.
 
 ## Application Management
 
