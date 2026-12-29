@@ -29,6 +29,7 @@ Other languages: [:gb: English](./README.en.md)
     * [无线连接（Android11 及以上）](#无线连接android11-及以上)
     * [无线连接（需要借助 USB 线）](#无线连接需要借助-usb-线)
     * [无线连接（无需借助 USB 线）](#无线连接无需借助-usb-线)
+	* [mDNS 服务发现](#mdns-服务发现)
 * [应用管理](#应用管理)
     * [查看应用列表](#查看应用列表)
         * [所有应用](#所有应用)
@@ -467,6 +468,38 @@ restart adbd
 stop adbd
 start adbd
 ```
+
+### mDNS 服务发现
+
+Android 11 及以上版本的无线调试依赖 mDNS（Multicast DNS）在局域网内发现设备。配对或连接失败时，可先用以下命令检查 mDNS 发现是否可用，以及当前已发现的服务。
+
+检查 mDNS 发现是否可用：
+
+```bash
+adb mdns check
+```
+
+示例输出：
+
+```text
+mdns daemon version [Openscreen discovery 0.0.0]
+```
+
+列出已发现的 mDNS 服务：
+
+```bash
+adb mdns services
+```
+
+示例输出：
+
+```text
+List of discovered mdns services
+adb-xxxxxxxx-xxxxxx	_adb-tls-connect._tcp	192.168.1.10:37123
+adb-xxxxxxxx-xxxxxx	_adb-tls-pairing._tcp	192.168.1.10:41235
+```
+
+其中 `_adb-tls-pairing._tcp` 为配对服务，`_adb-tls-connect._tcp` 为连接服务。若列表为空，请确认电脑与设备处于同一局域网、设备已开启无线调试，且网络未隔离 mDNS 多播流量。
 
 ## 应用管理
 
